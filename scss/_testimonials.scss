@@ -1,0 +1,77 @@
+.testimonials {
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+
+  .testimonial-slider {
+    max-width: 700px;
+    margin: 0 auto;
+    overflow: hidden; // Hide next slide from bleeding through
+  }
+
+  .swiper-slide {
+    padding: 0 40px; // Inner padding for quote marks
+  }
+
+  .quote-wrapper {
+    position: relative;
+    display: block;
+    padding: 20px 50px; // Space for quote marks inside
+    margin-bottom: 20px;
+  }
+
+  .quote-icon {
+    width: 30px;
+    position: absolute;
+    
+    &.quote-right {
+      top: -5px;
+      right: 0;
+    }
+    
+    &.quote-left {
+      bottom: -5px;
+      left: 0;
+    }
+  }
+
+  p.quote-text {
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0;
+    color: $text-dark;
+  }
+
+  .author-name {
+    color: $primary-blue;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+
+  .author-title {
+    font-size: 14px;
+    color: $text-light;
+  }
+
+  // Arrows positioned relative to the whole .testimonials section
+  .swiper-button-prev,
+  .swiper-button-next {
+    color: #D0D0D0;
+    width: 40px;
+    height: 40px;
+
+    &::after {
+      font-size: 40px;
+      font-weight: bold;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 10%;
+  }
+
+  .swiper-button-next {
+    right: 10%;
+  }
+}

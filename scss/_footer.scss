@@ -1,0 +1,99 @@
+.footer {
+  background-color: $footer-dark;
+  color: $white;
+  padding: 40px 0 20px;
+
+  // Logo and address side by side
+  .footer-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+
+    @media (max-width: 767px) {
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+
+  .footer-logo {
+    font-size: 18px;
+    font-weight: 700;
+    font-style: italic;
+    white-space: nowrap;
+  }
+
+  .footer-info {
+    font-size: 12px;
+    line-height: 1.6;
+    p {
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 2px;
+    }
+  }
+
+  .social-connect {
+    @media (max-width: 767px) {
+      margin-top: 30px;
+    }
+
+    h5 {
+      color: $white;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 10px;
+
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background-color: $white;
+        border-radius: 6px;
+        transition: all 0.3s;
+
+        &:hover {
+          transform: translateY(-3px);
+          opacity: 0.9;
+        }
+
+        img {
+          width: 24px;
+          height: 24px;
+          object-fit: contain;
+        }
+      }
+    }
+  }
+
+  .copyright {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+    @media (max-width: 767px) {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+    }
+
+    .published {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+}

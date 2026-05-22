@@ -1,0 +1,14 @@
+// 1. Configuration and Variables
+@import 'variables';
+
+// 2. Base Styles
+@import 'base';
+
+// 3. Components / Sections
+@import 'header';
+@import 'hero';
+@import 'about';
+@import 'news';
+@import 'testimonials';
+@import 'contact';
+@import 'footer';
