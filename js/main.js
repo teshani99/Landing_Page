@@ -24,49 +24,54 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Nav links: smooth scroll + clean URL
+    // Nav links: smooth scroll
     const navLinks = document.querySelectorAll('.nav-link');
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
-            e.preventDefault();
+            const href = link.getAttribute('href');
+            
+            // Only hijack the click if it's an anchor link on the same page
+            if (href.startsWith('#')) {
+                e.preventDefault();
 
-            // Close mobile menu if open
-            if (navbarNav && navbarNav.classList.contains('show')) {
-                navbarNav.classList.remove('show');
+                // Close mobile menu if open
+                if (navbarNav && navbarNav.classList.contains('show')) {
+                    navbarNav.classList.remove('show');
+                }
+
+                const targetId = href.replace('#', '');
+                scrollToSection(targetId);
+
+                // Update URL safely with hash
+                history.pushState(null, null, href);
             }
-
-            // Get section name and scroll to it
-            const targetId = link.getAttribute('href').replace('#', '');
-            scrollToSection(targetId);
-
-            // Update URL
-            history.pushState({ section: targetId }, '', '/' + targetId);
         });
     });
 
-    // Company Logo: click to scroll to top and reset URL
+    // Company Logo: click to scroll to top
     const brandLink = document.querySelector('.navbar-brand');
     if (brandLink) {
         brandLink.addEventListener('click', (e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
-            history.pushState({ section: 'home' }, '', '/');
+            history.pushState(null, null, window.location.pathname);
         });
     }
 
-    // Handle browser back/forward buttons
-    window.addEventListener('popstate', (e) => {
-        if (e.state && e.state.section && e.state.section !== 'home') {
-            scrollToSection(e.state.section);
+    // Handle browser back/forward buttons with hashes
+    window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (hash) {
+            scrollToSection(hash);
         } else {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     });
 
-    // On page load, check if URL has a section path (e.g. /about)
-    const path = window.location.pathname.replace('/', '');
-    if (path && document.getElementById(path)) {
-        setTimeout(() => scrollToSection(path), 300);
+    // On page load, if there's a hash, scroll to it
+    if (window.location.hash) {
+        const hash = window.location.hash.replace('#', '');
+        setTimeout(() => scrollToSection(hash), 300);
     }
 
     // 2. Language Switcher Dropdown Interaction
